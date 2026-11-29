@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje a Brasil</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+  <img src="assets/logo.png.png" alt="Platviajes" class="logo">
+  <div class="count" id="count"></div>
+</header>
+  <nav role="tablist">
+    <button role="tab" data-tab="home" aria-selected="true">Inicio</button>
+    <button role="tab" data-tab="search" aria-selected="false">Buscar vuelos</button>
+    <button role="tab" data-tab="searchStays" aria-selected="false">Buscar alojamiento</button>
+    <button role="tab" data-tab="flights" aria-selected="true">Vuelos</button>
+    <button role="tab" data-tab="stays" aria-selected="false">Alojamientos</button>
+    <button role="tab" data-tab="summary" aria-selected="false">Resumen</button>
+  </nav>
+  <section id="search" hidden>
+    <form id="searchForm" class="card">
+      <div class="grid">
+        <label>Origen<input name="origin" list="airports" placeholder="Código (EZE)" maxlength="3" autocomplete="off" required></label>
+        <label>Destino<input name="destination" list="airports" placeholder="Código (GIG)" maxlength="3" autocomplete="off" required></label>
+        <label>Ida<input name="date" type="date" required></label>
+        <label>Vuelta (opcional)<input name="returnDate" type="date"></label>
+        <label>Pasajeros<input name="adults" type="number" min="1" max="9" value="1"></label>
+        <label>Cabina
+          <select name="cabin">
+            <option value="1">Económica</option>
+            <option value="2">Premium económica</option>
+            <option value="3">Business</option>
+            <option value="4">Primera</option>
+          </select>
+        </label>
+        <label>Moneda
+          <select name="currency"><option>USD</option><option>ARS</option><option>BRL</option><option>EUR</option></select>
+        </label>
+      </div>
+      <div class="row"><span class="meta quota"></span><button class="btn primary">Comparar vuelos</button></div>
+      <datalist id="airports">
+        <option value="EZE">Buenos Aires, Ezeiza</option><option value="AEP">Buenos Aires, Aeroparque</option>
+        <option value="COR">Córdoba</option><option value="IGR">Puerto Iguazú (Argentina)</option>
+        <option value="IGU">Foz do Iguaçu</option><option value="GRU">São Paulo, Guarulhos</option>
+        <option value="GIG">Río de Janeiro, Galeão</option><option value="SDU">Río de Janeiro, Santos Dumont</option>
+        <option value="BSB">Brasilia</option><option value="SSA">Salvador</option>
+        <option value="FOR">Fortaleza</option><option value="REC">Recife</option>
+        <option value="FLN">Florianópolis</option><option value="POA">Porto Alegre</option>
+        <option value="CWB">Curitiba</option><option value="CNF">Belo Horizonte</option>
+        <option value="NAT">Natal</option><option value="MCZ">Maceió</option>
+      </datalist>
+    </form>
+    <div id="results" aria-live="polite"></div>
+  </section>
+  
+  <section id="searchStays" hidden>
+    <form id="staysForm" class="card">
+      <div class="grid">
+        <label>Destino<input name="q" placeholder="Ej.: Florianópolis" required></label>
+        <label>Check-in<input name="checkIn" type="date" required></label>
+        <label>Check-out<input name="checkOut" type="date" required></label>
+        <label>Huéspedes<input name="adults" type="number" min="1" max="9" value="2"></label>
+        <label>Moneda
+          <select name="currency"><option>USD</option><option>ARS</option><option>BRL</option><option>EUR</option></select>
+        </label>
+      </div>
+      <div class="row"><span class="meta quota"></span><button class="btn primary">Comparar alojamientos</button></div>
+    </form>
+    <div id="staysResults" aria-live="polite"></div>
+  </section>
+
+  
+<section class="welcome" hidden>
+  <div class="welcome-image">
+    <img
+      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1400"
+      alt="Paisaje de montaña junto a un lago"
+    >
+  </div>
+
+  <div class="welcome-content">
+    <p class="welcome-tag">TU PRÓXIMA AVENTURA</p>
+
+    <h2>El mundo está esperando.</h2>
+
+    <p class="welcome-description">
+      Encontrá vuelos, descubrí destinos y organizá tu próximo viaje.
+    </p>
+
+    <button class="btn primary" id="startPlanning">
+      Planificar mi viaje
+    </button>
+  </div>
+</section>
+
+
+  <main id="view"></main>
+  <div class="foot">
+    <button class="btn" id="export">Exportar copia (JSON)</button>
+    <button class="btn" id="import">Importar copia</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="form"></form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
